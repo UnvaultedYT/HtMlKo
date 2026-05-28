@@ -1,4 +1,4 @@
-<DOCTYPE html>
+<!DOCTYPE html>
 <html lang="ar" dir="rtl">
 <head>
   <meta charset="UTF-8"/>
@@ -12,68 +12,81 @@
       --border: rgba(0,0,0,0.12); --border2: rgba(0,0,0,0.22); --radius: 8px; --radius-lg: 12px;
     }
     body { font-family: 'Cairo', sans-serif; background: #f0ede8; color: var(--text); min-height: 100vh; padding: 2rem 1rem; }
-    .container { max-width: 900px; margin: 0 auto; background: var(--bg); border-radius: 16px; padding: 2rem; box-shadow: 0 2px 16px rgba(0,0,0,0.08); }
+    .container { max-width: 1000px; margin: 0 auto; background: var(--bg); border-radius: 16px; padding: 2rem; box-shadow: 0 2px 16px rgba(0,0,0,0.08); }
     .header { display: flex; align-items: center; gap: 16px; margin-bottom: 2rem; padding-bottom: 1.5rem; border-bottom: 0.5px solid var(--border); }
     .logo-wrap { background: #00664F; border-radius: 12px; width: 72px; height: 72px; display: flex; align-items: center; justify-content: center; flex-shrink: 0; }
     .title-area h1 { font-size: 22px; font-weight: 700; }
     .title-area p { font-size: 14px; color: var(--text2); margin-top: 2px; }
-    .admin-bar { display: flex; align-items: center; justify-content: space-between; background: var(--bg2); border-radius: var(--radius); padding: 8px 14px; margin-bottom: 1.5rem; }
+    
+    .admin-bar { display: flex; align-items: center; justify-content: space-between; background: var(--bg2); border-radius: var(--radius); padding: 10px 14px; margin-bottom: 1.5rem; }
     .admin-status { font-size: 13px; color: var(--text2); display: flex; align-items: center; gap: 6px; }
     .dot { width: 8px; height: 8px; border-radius: 50%; display: inline-block; }
     .dot-locked { background: #BA7517; } .dot-open { background: #0F6E56; }
     .admin-btn { background: transparent; border: 0.5px solid var(--border2); border-radius: var(--radius); padding: 4px 12px; font-size: 12px; font-family: 'Cairo', sans-serif; color: var(--text2); cursor: pointer; }
     .admin-btn:hover { background: var(--bg2); }
     
-    .add-task-panel { display: none; background: #eaf5f1; border: 1px dashed #00664F; border-radius: var(--radius-lg); padding: 1.25rem; margin-bottom: 2rem; }
+    /* لوحة الإضافة المحدثة - كتابة متعددة الأسطر */
+    .add-task-panel { display: none; background: #eaf5f1; border: 1px dashed #00664F; border-radius: var(--radius-lg); padding: 1.5rem; margin-bottom: 2rem; }
     .add-task-panel.visible { display: block; }
-    .form-row { display: flex; gap: 10px; flex-wrap: wrap; margin-top: 10px; }
-    .form-row input, .form-row select { background: #fff; border: 0.5px solid var(--border2); border-radius: var(--radius); padding: 8px 12px; font-family: 'Cairo', sans-serif; font-size: 13px; outline: none; color: var(--text); }
-    .form-row input { flex: 2; min-width: 200px; }
-    .form-row select { flex: 1; min-width: 120px; cursor: pointer; }
-    .btn-add { background: #00664F; color: white; border: none; border-radius: var(--radius); padding: 8px 16px; font-family: 'Cairo', sans-serif; font-size: 13px; font-weight: 500; cursor: pointer; display: flex; align-items: center; gap: 4px; }
+    .bulk-box { width: 100%; height: 90px; background: #fff; border: 0.5px solid var(--border2); border-radius: var(--radius); padding: 10px; font-family: 'Cairo', sans-serif; font-size: 13px; outline: none; resize: none; margin-top: 8px; }
+    .form-row { display: flex; gap: 12px; flex-wrap: wrap; margin-top: 12px; align-items: center; }
+    .form-row select { background: #fff; border: 0.5px solid var(--border2); border-radius: var(--radius); padding: 8px 12px; font-family: 'Cairo', sans-serif; font-size: 13px; outline: none; color: var(--text); cursor: pointer; flex: 1; min-width: 150px; }
+    .btn-add { background: #00664F; color: white; border: none; border-radius: var(--radius); padding: 8px 20px; font-family: 'Cairo', sans-serif; font-size: 13px; font-weight: 500; cursor: pointer; display: flex; align-items: center; gap: 6px; }
     .btn-add:hover { background: #0c614c; }
+    .hint-text { font-size: 11px; color: #5f5e5a; margin-top: 4px; }
 
-    .stats-row { display: grid; grid-template-columns: repeat(auto-fit, minmax(130px, 1fr)); gap: 12px; margin-bottom: 2rem; }
+    .stats-row { display: grid; grid-template-columns: repeat(auto-fit, minmax(140px, 1fr)); gap: 12px; margin-bottom: 2rem; }
     .stat-card { background: var(--bg2); border-radius: var(--radius); padding: 1rem; text-align: center; }
     .stat-label { font-size: 12px; color: var(--text2); margin-bottom: 4px; }
     .stat-val { font-size: 28px; font-weight: 700; }
+    
     .progress-bar-wrap { background: var(--bg2); border-radius: 4px; height: 8px; overflow: hidden; }
     .progress-bar { height: 8px; border-radius: 4px; background: #0F6E56; transition: width 0.5s; }
-    .section-title { font-size: 16px; font-weight: 500; margin-bottom: 12px; display: flex; align-items: center; gap: 8px; }
-    .team-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(150px, 1fr)); gap: 12px; margin-bottom: 2rem; }
+    
+    .section-title { font-size: 16px; font-weight: 500; margin-bottom: 12px; display: flex; align-items: center; gap: 8px; margin-top: 1.5rem; }
+    
+    .team-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(160px, 1fr)); gap: 12px; margin-bottom: 2rem; }
     .member-card { background: var(--bg); border: 0.5px solid var(--border); border-radius: var(--radius-lg); padding: 1rem; text-align: center; transition: 0.2s; }
     .member-card.highlight { border-color: #0F6E56; box-shadow: 0 0 0 2px #9FE1CB; }
     .member-card.dimmed { opacity: 0.35; }
-    .avatar { width: 44px; height: 44px; border-radius: 50%; display: flex; align-items: center; justify-content: center; font-size: 15px; font-weight: 700; margin: 0 auto 8px; }
+    .avatar { width: 46px; height: 46px; border-radius: 50%; display: flex; align-items: center; justify-content: center; font-size: 15px; font-weight: 700; margin: 0 auto 8px; }
     .av-green{background:#E1F5EE;color:#0F6E56} .av-blue{background:#E6F1FB;color:#185FA5}
     .av-amber{background:#FAEEDA;color:#BA7517} .av-coral{background:#FAECE7;color:#993C1D}
     .av-purple{background:#EEEDFE;color:#534AB7}
     .member-name { font-size: 13px; font-weight: 500; }
     .member-role { font-size: 11px; color: var(--text2); margin-top: 2px; }
-    .search-bar { display: flex; align-items: center; gap: 8px; background: var(--bg2); border: 0.5px solid var(--border); border-radius: var(--radius); padding: 8px 12px; margin-bottom: 1rem; }
-    .search-bar i { color: var(--text2); font-size: 16px; }
-    .search-bar input { flex: 1; background: transparent; border: none; font-family: 'Cairo', sans-serif; font-size: 13px; color: var(--text); outline: none; }
-    .search-bar input::placeholder { color: var(--text3); }
+
+    /* التحكم في القائمة والجدول ليرجع طبيعي وكبير */
+    .search-bar { display: flex; align-items: center; gap: 8px; background: var(--bg2); border: 0.5px solid var(--border); border-radius: var(--radius); padding: 10px 14px; margin-bottom: 1rem; }
+    .search-bar input { flex: 1; background: transparent; border: none; font-family: 'Cairo', sans-serif; font-size: 14px; color: var(--text); outline: none; }
+    
     .type-toggle { display: flex; gap: 8px; margin-bottom: 1rem; }
-    .type-btn { flex: 1; padding: 6px; border: 0.5px solid var(--border); border-radius: var(--radius); font-family: 'Cairo', sans-serif; font-size: 13px; cursor: pointer; background: var(--bg2); color: var(--text2); }
+    .type-btn { flex: 1; padding: 8px; border: 0.5px solid var(--border); border-radius: var(--radius); font-family: 'Cairo', sans-serif; font-size: 13px; cursor: pointer; background: var(--bg2); color: var(--text2); }
     .type-btn.active { background: #00664F; color: #fff; border-color: #00664F; }
-    .filter-row { display: flex; gap: 8px; flex-wrap: wrap; margin-bottom: 1rem; }
-    .filter-btn { background: var(--bg2); border: 0.5px solid var(--border); border-radius: 20px; padding: 4px 14px; font-size: 12px; font-family: 'Cairo', sans-serif; color: var(--text2); cursor: pointer; }
+    
+    .filter-row { display: flex; gap: 8px; flex-wrap: wrap; margin-bottom: 1.5rem; }
+    .filter-btn { background: var(--bg2); border: 0.5px solid var(--border); border-radius: 20px; padding: 6px 16px; font-size: 12px; font-family: 'Cairo', sans-serif; color: var(--text2); cursor: pointer; }
     .filter-btn.active { background: #00664F; color: #fff; border-color: #00664F; }
-    .tasks-table { width: 100%; border-collapse: collapse; margin-bottom: 2rem; }
-    .tasks-table th { font-size: 12px; color: var(--text2); font-weight: 500; padding: 8px 10px; border-bottom: 0.5px solid var(--border); text-align: right; }
-    .tasks-table td { font-size: 13px; padding: 10px 10px; border-bottom: 0.5px solid var(--border); vertical-align: middle; }
-    .badge { display: inline-block; padding: 2px 10px; border-radius: 20px; font-size: 11px; font-weight: 500; }
+    
+    .tasks-table-wrapper { width: 100%; overflow-x: auto; background: var(--bg); border-radius: var(--radius-lg); }
+    .tasks-table { width: 100%; border-collapse: collapse; margin-bottom: 1.5rem; min-width: 600px; }
+    .tasks-table th { font-size: 13px; color: var(--text2); font-weight: 700; padding: 12px 14px; border-bottom: 1px solid var(--border); text-align: right; background: var(--bg2); }
+    .tasks-table td { font-size: 14px; padding: 14px 14px; border-bottom: 0.5px solid var(--border); vertical-align: middle; }
+    
+    .badge { display: inline-block; padding: 3px 12px; border-radius: 20px; font-size: 11px; font-weight: 500; }
     .badge-done{background:#E1F5EE;color:#0F6E56} .badge-prog{background:#E6F1FB;color:#185FA5}
     .badge-pend{background:#F1EFE8;color:#5F5E5A} .badge-pm{background:#EEEDFE;color:#534AB7}
     .badge-cm{background:#FAEEDA;color:#BA7517}
-    .close-btn { background:#E1F5EE; border:0.5px solid #9FE1CB; color:#0F6E56; border-radius:var(--radius); padding:4px 10px; font-size:12px; font-family:'Cairo',sans-serif; cursor:pointer; transition:0.3s; }
+    
+    .close-btn { background:#E1F5EE; border:0.5px solid #9FE1CB; color:#0F6E56; border-radius:var(--radius); padding: 6px 14px; font-size:12px; font-family:'Cairo',sans-serif; cursor:pointer; transition:0.3s; }
     .close-btn:hover { background:#0F6E56; color:#fff; }
-    .lock-btn { background:#F1EFE8; border:0.5px solid #D3D1C7; color:#5F5E5A; border-radius:var(--radius); padding:4px 10px; font-size:12px; font-family:'Cairo',sans-serif; cursor:pointer; }
-    .closed-btn { background:var(--bg2); border:0.5px solid var(--border); color:var(--text3); border-radius:var(--radius); padding:4px 10px; font-size:12px; font-family:'Cairo',sans-serif; cursor:default; }
+    .lock-btn { background:#F1EFE8; border:0.5px solid #D3D1C7; color:#5F5E5A; border-radius:var(--radius); padding: 6px 14px; font-size:12px; font-family:'Cairo',sans-serif; cursor:pointer; }
+    .closed-btn { background:var(--bg2); border:0.5px solid var(--border); color:var(--text3); border-radius:var(--radius); padding: 6px 14px; font-size:12px; font-family:'Cairo',sans-serif; cursor:default; }
+    
     .task-done td { opacity: 0.5; }
     .task-done .task-title { text-decoration: line-through; }
-    .no-results { text-align:center; padding: 2rem; color: var(--text3); font-size: 14px; }
+    .no-results { text-align:center; padding: 2.5rem; color: var(--text3); font-size: 14px; }
+    
     .modal-backdrop { display:none; position:fixed; inset:0; background:rgba(0,0,0,0.45); z-index:50; align-items:center; justify-content:center; }
     .modal-backdrop.open { display:flex; }
     .modal { background:#fff; border:0.5px solid var(--border); border-radius:var(--radius-lg); padding:1.5rem; width:300px; max-width:90vw; }
@@ -85,9 +98,10 @@
     .modal-btns { display:flex; gap:8px; }
     .btn-confirm { flex:1; background:#00664F; color:#fff; border:none; border-radius:var(--radius); padding:8px; font-family:'Cairo',sans-serif; font-size:13px; cursor:pointer; }
     .btn-cancel { flex:1; background:var(--bg2); color:var(--text2); border:0.5px solid var(--border); border-radius:var(--radius); padding:8px; font-family:'Cairo',sans-serif; font-size:13px; cursor:pointer; }
+    
     .toast { position:fixed; bottom:24px; left:50%; transform:translateX(-50%) translateY(40px); background:#0F6E56; color:#fff; padding:8px 20px; border-radius:20px; font-size:13px; font-family:'Cairo',sans-serif; opacity:0; transition:0.3s; z-index:100; }
     .toast.show { opacity:1; transform:translateX(-50%) translateY(0); }
-    .footer { font-size:11px; color:var(--text3); text-align:center; padding-top:1rem; border-top:0.5px solid var(--border); }
+    .footer { font-size:11px; color:var(--text3); text-align:center; padding-top:1.5rem; border-top:0.5px solid var(--border); margin-top:1rem; }
   </style>
 </head>
 <body>
@@ -113,23 +127,27 @@
   <div class="admin-bar">
     <div class="admin-status">
       <span class="dot dot-locked" id="status-dot"></span>
-      <span id="status-text">مقفل — تحتاج صلاحية المدير لإغلاق تاسك</span>
+      <span id="status-text">مقفل — تحتاج صلاحية المدير لإغلاق وتكليف تاسك</span>
     </div>
     <button class="admin-btn" id="auth-toggle-btn" onclick="toggleAuth()">
       <i class="ti ti-lock"></i> دخول المدير
     </button>
   </div>
 
+  <!-- لوحة إضافة المهام الذكية والممتدة المحدثة -->
   <div class="add-task-panel" id="add-task-panel">
-    <div class="section-title" style="margin-bottom: 5px; color:#00664F;"><i class="ti ti-plus"></i> إضافة مهمة جديدة للفريق</div>
+    <div class="section-title" style="margin-bottom: 2px; color:#00664F; margin-top:0;"><i class="ti ti-copy"></i> إضافة مهام الشهر دفعة واحدة</div>
+    <div class="hint-text">اكتب كل مهمة في سطر منفصل لإضافتهم جميعاً في نفس الوقت للموظف المختار.</div>
+    
+    <textarea id="bulk-tasks-input" class="bulk-box" placeholder="مثال للأسطر:&#10;المهمة الأولى هنا&#10;المهمة الثانية هنا&#10;المهمة الثالثة هنا"></textarea>
+    
     <div class="form-row">
-      <input type="text" id="new-task-title" placeholder="اكتب وصف المهمة الجديدة هنا..."/>
       <select id="new-task-owner"></select>
       <select id="new-task-type">
         <option value="PM">وقائية (PM)</option>
         <option value="CM">تصحيحية (CM)</option>
       </select>
-      <button class="btn-add" onclick="addNewTask()"><i class="ti ti-circle-plus"></i> إضافة المهمة</button>
+      <button class="btn-add" onclick="addBulkTasks()"><i class="ti ti-layers-intersect"></i> تنزيل المهام في نفس الوقت</button>
     </div>
   </div>
 
@@ -151,27 +169,41 @@
   <div class="section-title"><i class="ti ti-users"></i> أعضاء الفريق</div>
   <div class="team-grid" id="team-grid"></div>
 
-  <div class="section-title" style="margin-top:1rem;"><i class="ti ti-clipboard-list"></i> المهام</div>
+  <div class="section-title"><i class="ti ti-clipboard-list"></i> قائمة المهام العامة</div>
   <div class="search-bar">
     <i class="ti ti-search"></i>
     <input type="text" id="search-input" placeholder="ابحث عن المهام أو الموظفين..." oninput="onSearchChange()"/>
     <button id="clear-search-btn" onclick="clearSearch()" style="display:none;background:none;border:none;cursor:pointer;color:var(--text3);font-size:16px;padding:0 2px;"><i class="ti ti-x"></i></button>
   </div>
+  
   <div class="type-toggle">
     <button class="type-btn active" onclick="filterType('all',this)">الكل</button>
     <button class="type-btn" onclick="filterType('PM',this)">PM</button>
     <button class="type-btn" onclick="filterType('CM',this)">CM</button>
   </div>
+  
   <div class="filter-row">
     <button class="filter-btn active" onclick="filterStatus('all',this)">كل الحالات</button>
     <button class="filter-btn" onclick="filterStatus('done',this)">مكتملة</button>
     <button class="filter-btn" onclick="filterStatus('progress',this)">جارية</button>
     <button class="filter-btn" onclick="filterStatus('pending',this)">معلقة</button>
   </div>
-  <table class="tasks-table">
-    <thead><tr><th>المهمة</th><th>المسؤول</th><th>النوع</th><th>الحالة</th><th>إجراء</th></tr></thead>
-    <tbody id="tasks-body"></tbody>
-  </table>
+
+  <!-- جدول المهام الطبيعي والواسع -->
+  <div class="tasks-table-wrapper">
+    <table class="tasks-table">
+      <thead>
+        <tr>
+          <th style="width: 45%;">المهمة</th>
+          <th style="width: 20%;">المسؤول</th>
+          <th style="width: 12%;">النوع</th>
+          <th style="width: 12%;">الحالة</th>
+          <th style="width: 11%;">إجراء</th>
+        </tr>
+      </thead>
+      <tbody id="tasks-body"></tbody>
+    </table>
+  </div>
 
   <div class="footer">Saudi Aramco · Team Task Tracker · 2026</div>
 </div>
@@ -204,15 +236,6 @@ const members = [
   { name:"Mohamd",  initials:"MO", avClass:"av-purple", role:"Technician" }
 ];
 
-// 📋 هنا حط المهام الدورية اللي تبيها تنزل تلقائياً أول كل شهر جديد
-const MONTHLY_TEMPLATE_TASKS = [
-  { title: "الفحص الوقائي الدوري لأجهزة الموقع", owner: "Yahya", type: "PM" },
-  { title: "معايرة واختبار أنظمة السلامة والتحكم", owner: "Abdulla", type: "PM" },
-  { title: "تنظيف وتدقيق لوحات التوزيع الرئيسية", owner: "Ahmed", type: "PM" },
-  { title: "مراجعة تقارير الأعطال والتصحيح الشهرية", owner: "Ali", type: "CM" },
-  { title: "تحديث سجل الصيانة الفنية وجرد قطع الغيار", owner: "Mohamd", type: "PM" }
-];
-
 let tasks = [];
 
 function saveToLocalStorage() {
@@ -220,39 +243,51 @@ function saveToLocalStorage() {
 }
 
 function loadFromLocalStorage() {
-  // 1. شيك على الشهر الحالي (سنة + شهر مثلاً: "2026-05")
-  const currentDate = new Date();
-  const currentMonthKey = currentDate.getFullYear() + "-" + (currentDate.getMonth() + 1);
-  
-  // 2. اقرأ الشهر اللي مخزن في الذاكرة سابقاً
-  const savedMonthKey = localStorage.getItem("aramco_tasks_month");
   const localSaved = localStorage.getItem("aramco_tasks_db");
-
-  // 3. مقارنة: هل دخلنا شهر جديد؟ أو الذاكرة فارغة تماماً؟
-  if (savedMonthKey !== currentMonthKey || !localSaved) {
-    // دخلنا شهر جديد! ولد المهام التلقائية فوراً
-    generateMonthlyTasks();
-    // احفظ مفتاح الشهر الجديد في الذاكرة عشان ما يكرر التوليد طول الشهر
-    localStorage.setItem("aramco_tasks_month", currentMonthKey);
-    showToast("🌙 تم بدء شهر جديد وتوليد المهام الدورية تلقائياً!");
-  } else {
-    // لسه بنفس الشهر، اقرأ المهام المخزنة عادي
+  if (localSaved) {
     tasks = JSON.parse(localSaved);
+  } else {
+    tasks = []; // تبدأ اللوحة بيضاء وجاهزة لمدخلاتك
   }
 }
 
-// دالة لتوليد المهام من القالب الثابت وتصفير القديم
-function generateMonthlyTasks() {
-  tasks = MONTHLY_TEMPLATE_TASKS.map((t, index) => {
-    return {
-      id: index + 1,
-      title: t.title,
-      owner: t.owner,
-      type: t.type,
-      status: "pending" // تنزل معلقة وجاهزة للشغل
-    };
+// دالة الإضافة الجماعية للمهام في نفس الوقت لكل موظف
+function addBulkTasks() {
+  const bulkInput = document.getElementById("bulk-tasks-input");
+  const ownerSelect = document.getElementById("new-task-owner");
+  const typeSelect = document.getElementById("new-task-type");
+
+  const text = bulkInput.value.trim();
+  const owner = ownerSelect.value;
+  const type = typeSelect.value;
+
+  if (text === "") {
+    alert("الرجاء كتابة مهمة واحدة على الأقل في الصندوق!");
+    bulkInput.focus();
+    return;
+  }
+
+  // تقسيم النص بناءً على الأسطر وفلترة الأسطر الفاضية
+  const lines = text.split('\n').map(line => line.trim()).filter(line => line !== "");
+  
+  let startId = tasks.length > 0 ? Math.max(...tasks.map(t => t.id)) + 1 : 1;
+
+  lines.forEach(lineTitle => {
+    tasks.push({
+      id: startId++,
+      title: lineTitle,
+      owner: owner,
+      type: type,
+      status: "pending"
+    });
   });
+
+  bulkInput.value = ""; // تنظيف الصندوق بعد النزول
   saveToLocalStorage();
+  updateStats();
+  renderTeam();
+  renderTasks();
+  showToast(`تم إضافة (${lines.length}) مهام في نفس الوقت إلى ${owner}`);
 }
 
 function showToast(msg) {
@@ -276,39 +311,6 @@ function updateAdminBar() {
 function populateOwnersDropdown() {
   const select = document.getElementById("new-task-owner");
   select.innerHTML = members.map(m => `<option value="${m.name}">${m.name} (${m.role})</option>`).join("");
-}
-
-function addNewTask() {
-  const titleInput = document.getElementById("new-task-title");
-  const ownerSelect = document.getElementById("new-task-owner");
-  const typeSelect = document.getElementById("new-task-type");
-
-  const title = titleInput.value.trim();
-  const owner = ownerSelect.value;
-  const type = typeSelect.value;
-
-  if (title === "") {
-    alert("الرجاء كتابة وصف المهمة أولاً!");
-    titleInput.focus();
-    return;
-  }
-
-  const newId = tasks.length > 0 ? Math.max(...tasks.map(t => t.id)) + 1 : 1;
-
-  tasks.push({
-    id: newId,
-    title: title,
-    owner: owner,
-    type: type,
-    status: "pending"
-  });
-
-  titleInput.value = "";
-  saveToLocalStorage();
-  updateStats();
-  renderTeam();
-  renderTasks();
-  showToast(`تم إسناد مهمة جديدة بنجاح إلى ${owner}`);
 }
 
 function toggleAuth() {
@@ -432,7 +434,7 @@ function renderTasks() {
         ? `<button class="close-btn" onclick="tryCloseTask(${t.id})"><i class="ti ti-check"></i> إغلاق</button>`
         : `<button class="lock-btn" onclick="tryCloseTask(${t.id})"><i class="ti ti-lock"></i> إغلاق</button>`;
     return `<tr class="${isDone ? "task-done" : ""}">
-      <td class="task-title">${t.title}</td>
+      <td class="task-title" style="word-break: break-word;">${t.title}</td>
       <td style="${ownerStyle}">${t.owner}</td>
       <td><span class="badge ${t.type==="PM" ? "badge-pm" : "badge-cm"}">${t.type}</span></td>
       <td><span class="badge ${statusClass}">${statusLabel}</span></td>
